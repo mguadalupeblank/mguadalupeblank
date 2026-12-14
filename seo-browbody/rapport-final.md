@@ -274,3 +274,5 @@ Vérifié sur le site en ligne après publication.
 **Retour en arrière, si besoin :** supprimer l'instance « Navbar Mobile » des 3 sous-pages, réafficher l'ancienne copie (Settings, Visibility), vider le code personnalisé du footer du site, puis republier. Sur l'accueil : clic droit sur l'instance, puis « Unlink ».
 
 **Après validation et mise en production :** supprimer les 3 anciennes copies masquées et l'ancien composant « Navbar2 » inutilisé.
+
+**Mise en production (14/12/2026) :** publié sur browbodylyon.fr après validation. Tests relancés sur le site public, tous OK sur les 4 pages : effet au défilement, ouverture et fermeture du menu, aucune erreur. Ménage fait : les 3 anciennes copies masquées sont supprimées et l'ancien composant « Navbar2 » est retiré. Le retour en arrière décrit plus haut n'est donc plus disponible tel quel.
