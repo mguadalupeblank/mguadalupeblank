@@ -468,3 +468,19 @@ Toutes les positions trouvées pointent vers la page d'accueil. Les pages de pre
   - 0 erreur JS.
 - Capture : `photo-espace-mobile.png`.
 - Au passage, la capture iPhone de la propriétaire montre la barre Safari du bas en crème : le correctif iOS fonctionne sur un vrai appareil.
+
+## Régression corrigée : dégradé « lever de soleil » du haut de page disparu sur iPhone (publié)
+- Signalé par la propriétaire, captures iPhone à l'appui. Le dégradé était là avant le correctif Safari et absent après.
+- Cause, introduite par mon correctif Safari :
+  - La règle `html{background-color:#fdf4e4}` était réservée à iOS.
+  - Quand `<html>` a un fond, celui du `<body>` n'est plus reporté sur toute la fenêtre : le body peint alors son propre fond crème.
+  - Ce fond passe au-dessus des éléments en z-index négatif, dont le dégradé `.hero-elipse` (z-index −1).
+- Reproduit dans Chromium en injectant la règle : pixel du dégradé (254,229,210) sans la règle, crème uni (253,244,228) avec.
+- Correctif :
+  - Règle `html` retirée.
+  - La bande fixe du bas est conservée ; c'est elle qui donne la couleur à la barre Safari.
+  - Un commentaire dans le code avertit de ne pas remettre de fond sur `<html>`.
+- Vérifié en ligne :
+  - La règle n'est plus dans le HTML.
+  - Avec la bande iOS forcée visible, le dégradé est présent : pixel (253,228,209), capture `degrade-hero-mobile.png`.
+- À confirmer sur un vrai iPhone : le dégradé est revenu ET la barre du bas reste crème.
