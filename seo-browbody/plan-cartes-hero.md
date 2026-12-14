@@ -52,3 +52,13 @@ Captures avant/après : `hero-reference-vs-actuel-ref.png` (modèle) et `hero-re
 ## Points à trancher avant de lancer
 - **A. Décalages des cartes sur mobile** : les valeurs du modèle (8,5 à 10,5 rem) laissent une bande crème de 136 px au-dessus des cartes quand ton menu se cache au scroll. Je recommande de garder tes petits décalages (0,5 à 2,5 rem) et de reprendre tout le reste du modèle.
 - **B. Taille des images du hero** : celles du modèle (21 / 16 / 21 %) sont plus petites que les tiennes ; la grande photo des pinceaux passerait de 32 % à 16 %. Je recommande de reprendre les tailles du modèle, sinon la photo centrale continue de recouvrir le titre.
+
+## Écarts rencontrés pendant l'exécution (14/12/2026)
+1. **Carte 4 sur deux lignes de grille** : un réglage de grille propre à cet élément la faisait s'étendre sur deux lignes. Correction : le conteneur des cartes passe en colonne flex. Le sticky fonctionne pareil et ce réglage n'a plus d'effet.
+2. **Hauteur des cartes** : sur ordinateur, la hauteur suivait la photo (571 à 977 px, donc parfois plus haut que l'écran). Les cartes ne pouvaient pas se superposer exactement en fin de pile. Correction testée en staging : hauteur fixe de 41,25 rem (660 px), comme le modèle, avec photos recadrées (cover). Sur mobile, hauteur libre comme dans le modèle : la carte 5, la plus haute, recouvre les autres à la fin.
+
+## Recette staging (1440×900)
+- Hero : colonnes à 300 px de scroll : −612 / −437 / −804 px (modèle : −613 / −458 / −805). Fin identique : −720 / −630 / −900.
+- Cartes : positions identiques au modèle à ±1 px à chaque palier ; superposition à 4 800 px (80 88 90 89 89, modèle 80 88 90 90 90), puis départ en un seul bloc.
+- Tablette 1024 et 820 : images visibles et animées ; mobile 390 : images masquées, pile OK ; aucune erreur JS.
+- Comparatif : `cartes-hero-modele-vs-staging.png`.
