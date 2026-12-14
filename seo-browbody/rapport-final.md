@@ -484,3 +484,17 @@ Toutes les positions trouvées pointent vers la page d'accueil. Les pages de pre
   - La règle n'est plus dans le HTML.
   - Avec la bande iOS forcée visible, le dégradé est présent : pixel (253,228,209), capture `degrade-hero-mobile.png`.
 - À confirmer sur un vrai iPhone : le dégradé est revenu ET la barre du bas reste crème.
+
+## Sous-titres is-H2 animés 0,5 s après le grand titre (publié)
+- Demande : sur toutes les pages qui en ont, le sous-titre is-H2 apparaît avec la même animation que le H1, 0,5 s plus tard.
+- Pages concernées : Sourcils, Drainage et Rehaussement de cils. L'accueil, la 404, la 401 et les pages du modèle n'en ont pas.
+- Animation du H1 mesurée : « Grow in » de Webflow, opacité 0→1 et échelle 0,75→1, sur 1 s, courbe outQuart.
+- Mise en place :
+  - Code d'en-tête du site : animation `bb-title-in`, identique à « Grow in ». L'is-H2 est caché jusqu'au lancement et apparaît avec 0,5 s de délai quand `html.bb-h1-in` est posé. Mouvement réduit respecté (prefers-reduced-motion).
+  - Code de pied de page du site : petit script qui détecte le vrai début de l'apparition du H1 et pose `bb-h1-in`, avec lancement de secours à 4 s.
+  - Pourquoi un script : avec un délai fixe, l'écart réel n'était que de 0,35 à 0,48 s, car l'interaction Webflow démarre à un moment variable.
+- Écart découvert : sur la page Rehaussement de cils, le H1 « Cils » n'était pas animé (l'interaction Webflow n'est pas appliquée à cette page). Ajout de la même animation en CSS dans le code d'en-tête de la page (délai 0,25 s).
+- Vérifié en ligne, à 1440 et 390 px, sur les 3 pages :
+  - écart H1 → H2 entre 491 et 517 ms ;
+  - durée du H2 environ 1 s ;
+  - 0 erreur JS.
