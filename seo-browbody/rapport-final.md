@@ -80,3 +80,38 @@ body > div.page-wrapper
   - avec l'espaceur de 50vh, la carte 5 se colle à 112 px par-dessus la carte 4, et les deux cartes ne remontent ensemble qu'environ 340 px de défilement plus tard.
 - Écarté : un padding-bottom sur la grille, sans effet d'après le test.
 - À vérifier : l'aperçu Webflow sur desktop, tablette et mobile. Si le blanc sous la dernière carte paraît trop long, la hauteur de « Showcase Spacer » peut être réduite à 40vh.
+
+## Animation du hero : saccades au scroll (accueil, Sourcils, Drainage, Rehaussement)
+
+### Analyse
+- Les images ne sont pas en cause. Elles pèsent entre 13 et 67 Ko, au format AVIF ou WebP.
+- Cause 1, le halo « Hero Elipse » : `filter: blur(7rem)` sur un bloc de 25rem, placé dans un conteneur sticky. Le navigateur recalcule ce flou de 112 px à chaque image du défilement.
+- Cause 2, deux animations IX2 enchaînées sur deux déclencheurs (« Hero IX Trigger » et « Hero IX Trigger Two »). J'ai lu le JS publié pour le vérifier. Ce sont :
+  - « Hero Images Arrival », lissage 90 ;
+  - « Hero Images Departure », lissage 50.
+- Les deux animations sont incohérentes à leur jonction. Arrival termine la colonne 2 à -20 % et la colonne 3 à -80 %, alors que Departure les reprend à -25 % et -75 %. Cela provoque un saut de 5 % au démarrage.
+- Departure déplace les images de 25 à 50 % de 100vh sur environ 130 px de défilement seulement, avec des easings « ease » et deux lissages différents. C'est ce qui donne la saccade, puis l'arrêt au milieu.
+
+### Correction
+1. « Hero Elipse » : le flou est remplacé par un `radial-gradient` équivalent (55rem, aucun filtre). Le rendu est identique à 1 à 3 niveaux près sur 255, mesuré dans Chromium.
+2. Les positions de repos sont passées en CSS :
+   - colonnes `.hero-image-col` : `position: relative`, `top` -52vh, -20vh et -80vh ;
+   - inclinaisons `.hero-image-wrapper` : `transform: rotate(-4deg)`, `rotate(-4deg)` et `rotate(4deg)` ;
+   - `will-change: transform` ajouté sur les wrappers.
+3. Nouvelle interaction IX3 (GSAP ScrollTrigger) « Hero images parallax (scroll) », de portée site :
+   - déclencheur : la classe Hero Component, de `top top` à `bottom top`, scrub 0.6, mouvement linéaire ;
+   - colonnes : yPercent 0 → -28, -50 et -20, ce qui ramène aux mêmes positions finales que l'original (-80, -70 et -100) ;
+   - inclinaisons : -4° → 4°, -4° → 4° et 4° → -4° ;
+   - désactivée sur mobile (small et tiny, où les images sont masquées) et pour `prefers-reduced-motion`.
+4. Les déclencheurs IX2 (« Hero IX Trigger » et « Hero IX Trigger Two ») sont supprimés sur les 4 pages, 9 éléments au total. L'ancienne animation ne se lance donc plus.
+- Conservé : l'animation IX2 des tags au survol de la souris (BROW / BODY / CILS).
+- Retiré volontairement : l'« arrivée » lente des images au chargement (lissage 90). Les images s'affichent directement à leur place.
+
+### Vérification
+- Prototype Chromium avec GSAP 3, à la même structure et aux mêmes valeurs. Les positions sont identiques avant et après le démarrage du JS, donc aucun saut.
+- Pendant le scroll, la progression est linéaire : au plus 1,85 % par pas de 50 px. Les valeurs finales sont exactes.
+- Interaction relue dans Webflow. Plus aucun déclencheur IX2 sur les 4 pages.
+- Non publié : à vérifier dans l'aperçu Webflow, puis après publication.
+
+### Remarque
+Six interactions IX3 anciennes n'ont aucune action et quatre d'entre elles ont `showMarkers: true` (« Scroll interaction », « Scroll interaction 2 », « Scroll interaction navbar desktop », « Hover interaction », « Page load interaction », « Page load interaction 2 »). Elles peuvent être supprimées dans le Designer si elles ne servent à rien.
