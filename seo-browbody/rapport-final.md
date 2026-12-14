@@ -59,3 +59,9 @@ body > div.page-wrapper
 3. Ouvrir et fermer les deux menus (desktop/tablette et mobile), et tester tous les liens.
 4. Vérifier que le bandeau cookies s'affiche comme avant.
 5. Après publication, vérifier le code source : un seul `<main>`, un `<header>`, un `<footer>`.
+
+## Ajustements demandés après le rapport (hero de l'accueil)
+- Photo du milieu descendue pour ne plus chevaucher le H1 : marge haute de `.hero-image-col.col-two` passée de 9rem à 15rem (desktop) et de 80px à 140px (grand écran).
+- Les 3 photos du hero passent de « lazy » à « eager » : elles sont visibles dès l'ouverture et étaient chargées en retard.
+- `will-change: transform` ajouté sur `.hero-image-col`, pour que le navigateur prépare le déplacement des colonnes.
+- Non modifiable depuis le connecteur : l'animation au défilement du hero (ancienne animation Webflow liée à « Hero IX Trigger »). Pour la rendre plus douce, il faut ouvrir le Designer.
