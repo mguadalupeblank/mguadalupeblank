@@ -115,3 +115,19 @@ body > div.page-wrapper
 
 ### Remarque
 Six interactions IX3 anciennes n'ont aucune action et quatre d'entre elles ont `showMarkers: true` (« Scroll interaction », « Scroll interaction 2 », « Scroll interaction navbar desktop », « Hover interaction », « Page load interaction », « Page load interaction 2 »). Elles peuvent être supprimées dans le Designer si elles ne servent à rien.
+
+### Retour client : l'entrée a été retirée et le scroll démarre trop tard. Corrigé.
+- Entrée au chargement remise en place avec l'interaction IX3 « Hero images entrance (load) ».
+  - Les images partent du bas avec les inclinaisons de départ de l'original (4°, 6° et -4°). Elles montent et se redressent en 1,4 s (power3.out), en léger décalé : colonne 3, puis colonne 1, puis colonne 2.
+  - L'état de départ est posé en CSS, donc pas de flash avant le JS :
+    - `.hero-image-col-wrapper` : translateY 52vh, 20vh et 80vh ;
+    - `.hero-image-col` : rotate 8°, 10° et -8°, avec un transform-origin au niveau de l'image.
+  - L'entrée anime des éléments différents de ceux du scroll (wrappers extérieurs et rotation des colonnes), donc aucun conflit entre les deux animations.
+  - Mobile et `prefers-reduced-motion` : l'entrée saute directement à la fin.
+- Scroll : la plage passe de `top top` → `bottom top` (1 350 px) à `top top` → `bottom bottom` (450 px, la phase où le hero reste collé, même fin que l'original), avec scrub 0.4. Les images montent donc dès le premier scroll et passent devant le H1.
+- Hero mesuré sur le site publié : top 0, hauteur 1 350 px à 1440×900.
+- Vérification dans le prototype Chromium, mêmes valeurs :
+  - premier affichage : images en bas, inclinées ;
+  - à 2 s : positions exactes de repos (238 / 584 / 41 px), inclinaisons -4° / -4° / 4° ;
+  - à 20 px de scroll : les images ont déjà monté de 7 à 19 px ;
+  - scroll pendant l'entrée : état final identique, aucun conflit.
