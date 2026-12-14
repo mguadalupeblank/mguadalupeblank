@@ -247,3 +247,30 @@ Vérifié sur le site en ligne après publication.
 2. Section SEO Settings, champ **Canonical URL** : remplacer `https://www.browbodylyon.fr/sourcils` par `https://www.browbodylyon.fr/rehaussement-de-cils`, ou vider le champ si le canonical global du site est actif.
 3. Save, puis Publish.
 4. Ensuite, dans Google Search Console : Inspection d'URL sur `/rehaussement-de-cils`, puis Demander l'indexation.
+
+---
+
+## Menu mobile (`navbar-2`) transformé en composant : test sur l'adresse de test, pas encore en production
+
+**Fait dans Webflow :**
+- Nouveau composant **« Navbar Mobile »**, créé à partir du menu de l'accueil (la version à jour, avec `aria-label="Navigation mobile"`). Il est placé sur l'accueil, Sourcils, Drainage et Rehaussement, à la même place qu'avant, dans le `<header>`.
+- Les anciennes copies manuelles sont **masquées, pas supprimées** (Sourcils, Drainage, Rehaussement), pour pouvoir revenir en arrière.
+- **Bug corrigé au passage :** sur Sourcils, Drainage et Rehaussement, les liens « L'espace » et « Localisation » pointaient vers `#` (nulle part). Ils pointent maintenant vers `/#espace` et `/#localisation`. Ces deux liens restent masqués en mobile portrait par le style existant, comme avant.
+- **Comportement « se cache en descendant, réapparaît en remontant » :** il venait d'une animation Webflow liée à chaque copie, et il manquait sur Rehaussement. Il est maintenant géré par un petit script dans le code personnalisé du site (footer), identique sur toutes les pages. Le menu reste visible quand il est ouvert et en haut de page.
+- L'ancien composant « Navbar2 » (vieille version, aucune instance) n'a pas été touché.
+
+**Tests (Playwright, 390×844, mobile ; avant = site public, après = adresse de test `browbodylyon.webflow.io`) :**
+
+| Test | Avant | Après |
+|---|---|---|
+| Un seul menu mobile visible, dans `<header>` | OK | OK, sur les 4 pages |
+| Position en haut (12 px du bord) | OK | OK |
+| Caché en descendant, visible en remontant | Accueil, Sourcils, Drainage (pas Rehaussement) | Les 4 pages |
+| Ouverture par le burger, fermeture par X | OK | OK |
+| Rendu fermé et ouvert | — | Identique (capture `navbar-mobile-avant-apres.png`) |
+| Liens « L'espace » / « Localisation » sur les sous-pages | `#` (cassés) | `/#espace`, `/#localisation` |
+| Erreurs JavaScript | 0 | 0 |
+
+**Retour en arrière, si besoin :** supprimer l'instance « Navbar Mobile » des 3 sous-pages, réafficher l'ancienne copie (Settings, Visibility), vider le code personnalisé du footer du site, puis republier. Sur l'accueil : clic droit sur l'instance, puis « Unlink ».
+
+**Après validation et mise en production :** supprimer les 3 anciennes copies masquées et l'ancien composant « Navbar2 » inutilisé.
