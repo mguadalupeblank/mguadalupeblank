@@ -364,3 +364,25 @@ Vérifié sur le site en ligne après publication.
   - Elle est masquée sur ordinateur et sur Android.
   - Aucune erreur JS.
 - Reste à faire sur un vrai iPhone : l'émulateur ne reproduit pas la teinte de Safari.
+
+---
+
+## Animation du haut de page étendue aux pages Sourcils, Drainage et Rehaussement (publié)
+
+**Constat** : les 3 pages de prestations ont le même haut de page à 3 images que l'accueil. Leurs styles de colonnes sont partagés avec l'accueil, donc la remise aux valeurs du modèle les avait aussi modifiées : sans animation, leurs photos se retrouvaient en bas de l'écran.
+
+**Correction** : l'interaction « Hero images - scroll (modèle) » s'applique maintenant aux 4 pages (accueil, Sourcils, Drainage, Rehaussement).
+
+**Vérification en ligne (1440×900)** :
+- Position verticale des 3 colonnes de photos, identique sur les 4 pages :
+
+  | Scroll | Positions (px) |
+  |---|---|
+  | 0 px | −468 / −180 / −675 |
+  | 300 px | −613 / −439 / −804 |
+  | 600 px | −720 / −630 / −900 |
+
+- Inclinaison des photos : −4° → +4°, identique sur les 4 pages.
+- Sur mobile, les photos restent masquées.
+- Aucune erreur JS.
+- Captures : `hero-pages-prestations.png`.
