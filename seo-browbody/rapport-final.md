@@ -314,3 +314,35 @@ Vérifié sur le site en ligne après publication.
 - Aucune erreur JS.
 
 **Plus tard (avec le travail sur le hero)** : on pourra fusionner cette phrase dans le H1 (option B).
+
+---
+
+## Cartes sticky et animation du haut de page, selon le modèle Annaliving (publié)
+
+**Contexte** : le site est construit sur le modèle Annaliving. Le but était de retrouver le comportement du modèle (https://annaliving-template.webflow.io/) pour les 5 cartes empilées et pour l'animation du haut de page. Le plan détaillé, les écarts et les mesures sont dans `plan-cartes-hero.md`.
+
+**Cartes** :
+- Les 5 cartes reviennent directement dans le conteneur ; les « slots » ajoutés lors d'une correction précédente sont supprimés, classes comprises.
+- La carte 5 est sticky (6 rem), comme les autres.
+- Marges du modèle : 25vh entre les cartes sur ordinateur, 10vh sur mobile. Les marges de 14 rem et les variantes 1440/1920 sont retirées.
+- Hauteur fixe de 41,25 rem (660 px) sur ordinateur, photos recadrées. Sur mobile, la hauteur reste libre, comme sur le modèle.
+- Le conteneur passe en colonne flex, ce qui neutralise un réglage de grille qui étirait la carte 4 sur deux lignes.
+- Les petits décalages mobiles (0,5 à 2,5 rem) sont conservés, car le menu se cache au scroll.
+
+**Haut de page** :
+- Suppression des 2 interactions d'essai et des positions forcées : translateY, top, rotations, marges.
+- Tailles des colonnes du modèle : 21 / 16 / 21 %.
+- Nouvelle interaction de scroll « Hero images - scroll (modèle) », sur la page d'accueil seulement. Elle reprend les valeurs du modèle :
+  - colonnes −52 → −80 %, −20 → −70 % et −75 → −100 % ;
+  - inclinaison qui s'inverse de ±4° ;
+  - entre 0 et 58 % de la hauteur d'écran ;
+  - désactivée sur mobile.
+
+**Vérification (staging, puis en ligne)** :
+- Ordinateur (1440×900) :
+  - Colonnes du haut de page à 300 px de scroll : −612 / −437 / −804 px, contre −613 / −458 / −805 px sur le modèle.
+  - Cartes : mêmes positions que le modèle à ±1 px à chaque palier.
+  - À 4 800 px, les cartes sont superposées (80 / 88 / 90 / 89 / 89 px, contre 80 / 88 / 90 / 90 / 90 px sur le modèle), puis elles partent en un seul bloc.
+- Tablette (1024 et 820 px) : photos visibles et animées.
+- Mobile (390 px) : photos masquées, la pile se forme puis la carte 5 recouvre les autres.
+- Aucune erreur JS.
