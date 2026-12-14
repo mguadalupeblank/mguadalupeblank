@@ -227,3 +227,23 @@ Contrôle du code publié des 4 pages indexées (sitemap : accueil, sourcils, dr
 - robots.txt ouvert et sitemap valide.
 - Canonicals corrects sur l'accueil, Sourcils et Drainage.
 - Meta descriptions uniques sur l'accueil, Sourcils et Drainage.
+
+### Corrections appliquées et publiées (14/12/2026)
+Vérifié sur le site en ligne après publication.
+
+| # | Point | Statut |
+|---|---|---|
+| 1 | Canonical de Rehaussement vers `/sourcils` | **Non corrigé.** Ce champ n'est pas modifiable par l'API Webflow : à faire à la main (voir ci-dessous) |
+| 2 | Meta description de Rehaussement | Corrigé : texte propre au rehaussement de cils |
+| 3 | `provider.url` vers `browandbody.fr` (3 pages) | Corrigé : `https://www.browbodylyon.fr/` |
+| 4 | Deux `BeautySalon` sur l'accueil | Corrigé : un seul bloc fusionné. URL absolue, téléphone, adresse complète, coordonnées GPS, horaires, Instagram et avis. Suppression du bloc en double (code personnalisé du footer de la page) et de l'image `logo.png` en 404. JSON valide |
+| 5 | Titles trop courts | Corrigé. Sourcils : « Épilation & brow lift des sourcils à Lyon 8 \| Brow & Body ». Drainage : « Drainage lymphatique Renata França à Lyon 8 \| Brow & Body ». Rehaussement : « Rehaussement de cils à Lyon 8 \| Brow & Body ». Les Open Graph suivent automatiquement |
+| 6 | H1 « Cils » | **Laissé tel quel.** Testé avec « Rehaussement de cils » : le titre débordait de l'écran sur mobile et répétait le sous-titre H2 « Rehaussement de cils et coloration » placé juste dessous. Retour à « Cils », même logique que Sourcils et Drainage. Le mot-clé reste porté par le title et le H2 |
+| 7 | `<h5>` avant le `<h1>` sur l'accueil | **Reporté.** Webflow ne permet pas de passer un titre en paragraphe sans recréer l'élément, ce qui casserait son animation d'apparition. À traiter avec le chantier hero. Impact SEO faible. « Bienvenu(e) » est une écriture inclusive volontaire, ce n'est pas une faute |
+| 8 | Images sans alt sur l'accueil | Corrigé : 3 photos de l'espace avec un alt descriptif (cabine de soin, poste de travail, teintures RefectoCil). 4 images de banque d'images (intérieurs, portrait, illustration) marquées décoratives (`alt=""`). Plus aucune image sans attribut alt |
+
+**À faire à la main (point 1, critique) :**
+1. Webflow, onglet Pages, puis l'engrenage de « Rehaussement de cils ».
+2. Section SEO Settings, champ **Canonical URL** : remplacer `https://www.browbodylyon.fr/sourcils` par `https://www.browbodylyon.fr/rehaussement-de-cils`, ou vider le champ si le canonical global du site est actif.
+3. Save, puis Publish.
+4. Ensuite, dans Google Search Console : Inspection d'URL sur `/rehaussement-de-cils`, puis Demander l'indexation.
