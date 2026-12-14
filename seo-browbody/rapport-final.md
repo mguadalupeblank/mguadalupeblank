@@ -456,3 +456,15 @@ Toutes les positions trouvées pointent vers la page d'accueil. Les pages de pre
 - Vérifié en ligne :
   - 1440, 820 et 390 px : 1 seul H1 par page, ligne en 30 px sous le mot, 0 erreur JS.
   - Captures : `h1-lyon8-desktop.png` et `h1-lyon8-mobile.png`.
+
+## Section « Pourquoi choisir Brow & Body » : 1re photo trop étroite sur téléphone (publié)
+- Cause : sur téléphone, la classe combinée « Services Image Wrapper » + « One » réglait la largeur sur « auto ». Dans un conteneur flex centré, la photo se rétrécissait (316 px contre 358 px pour les 3 autres).
+- Correctif : retrait de ce réglage sur téléphone (width, box-sizing, aspect-ratio, object-fit). La photo reprend la largeur à 100 % comme les autres. Les réglages ordinateur et tablette sont inchangés.
+- Vérifié en ligne, avec x et la largeur des 4 photos :
+  - 390 px : 16 / 358 pour les 4 ;
+  - 479 px : 16 / 447 pour les 4 ;
+  - 767 px : 16 / 735 pour les 4 ;
+  - 1440 px : inchangé, 704 × 630 pour les 4 ;
+  - 0 erreur JS.
+- Capture : `photo-espace-mobile.png`.
+- Au passage, la capture iPhone de la propriétaire montre la barre Safari du bas en crème : le correctif iOS fonctionne sur un vrai appareil.
