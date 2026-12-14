@@ -70,3 +70,13 @@ body > div.page-wrapper
 - Cause : les cartes 1 à 4 sont en `position: sticky` (top 5 / 5.5 / 6 / 6.5rem). La carte 5 (« Découvrez toutes les prestations sur Planity ») était en `position: relative`. Elle passait donc par-dessus la carte 4 puis repartait vers le haut, et la carte 4, toujours collée, réapparaissait derrière elle.
 - Correction : la carte 5 est maintenant collante comme les autres (top 7rem, dans la suite 5 / 5.5 / 6 / 6.5).
 - Le nom de l'ancienne classe « Card  Five » contient un double espace qui la rend impossible à modifier par l'API. Elle a été remplacée sur l'élément par « Card Five Sticky », qui reprend toutes les valeurs (couleur, marges, z-index, réglages tablette, mobile, xl et xxl) sauf la position. L'ancienne classe n'est plus utilisée et peut être supprimée dans le Designer.
+
+### Correctif 2 : la vraie cause et la solution retenue
+- Résultat du premier essai : rendre la carte 5 collante ne suffisait pas. La cliente a constaté aucun changement, et une simulation Chromium l'a confirmé (comportement identique avant et après).
+- Cause réelle : un élément sticky ne peut pas sortir de son conteneur. La carte 5 était le dernier enfant de la grille « Showcase Component » et sa marge basse occupait tout l'espace restant. Elle n'avait donc aucune place pour se coller : elle remontait et poussait la carte 4 (Drainage) hors de l'écran.
+- Solution : ajout d'un élément vide, la div « Showcase Spacer » (height 50vh, pointer-events none, aria-hidden="true"), en dernier enfant de la grille, juste après la carte 5. Elle donne à la carte 5 l'espace pour se coller par-dessus la carte 4, comme les cartes 1 à 3, avant que la pile entière remonte.
+- Simulation Chromium, avec des hauteurs réalistes :
+  - sans espaceur, la carte 4 commence à être poussée alors que la carte 5 est encore à 216 px sous sa position ;
+  - avec l'espaceur de 50vh, la carte 5 se colle à 112 px par-dessus la carte 4, et les deux cartes ne remontent ensemble qu'environ 340 px de défilement plus tard.
+- Écarté : un padding-bottom sur la grille, sans effet d'après le test.
+- À vérifier : l'aperçu Webflow sur desktop, tablette et mobile. Si le blanc sous la dernière carte paraît trop long, la hauteur de « Showcase Spacer » peut être réduite à 40vh.
