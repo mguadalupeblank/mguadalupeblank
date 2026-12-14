@@ -430,6 +430,9 @@ Toutes les positions trouvées pointent vers la page d'accueil. Les pages de pre
   - Tous les types et propriétés existent dans le vocabulaire schema.org. Une propriété hors vocabulaire (inLanguage sur EntryPoint) a été retirée.
   - En ligne sur browbodylyon.fr : 1 bloc, 3 entités, aucun avis.
 
+### Adresse : « 40 bis rue Villon », confirmée par la propriétaire (publié)
+- Les 3 mentions de la page d'accueil et le pied de page de toutes les pages affichent maintenant « 40 bis rue Villon ». Avant : « 40 rue villon » et « 40Bis rue villon ». Le JSON-LD l'indiquait déjà.
+- À faire par la propriétaire : la même adresse sur la fiche Google, Planity et Infobel.
+
 ### Points à confirmer par la propriétaire
-- Adresse : « 40 » ou « 40 bis » rue Villon. Le site, la fiche Google, Planity et Infobel doivent tous dire la même chose.
 - Horaires exacts par jour. Infobel affiche des horaires différents de ceux du site.
