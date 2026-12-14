@@ -564,3 +564,28 @@ La propriété `https://www.browbodylyon.fr/` est maintenant reliée au projet O
 La balise canonique est correcte aujourd'hui (`/rehaussement-de-cils`). La demande de réindexation de cette page est la priorité.
 
 Google Analytics : aucune propriété GA4 Brow & Body n'existe, et le site ne charge aucun code Analytics. La propriété reliée par défaut dans OpenSEO est celle de guadalupeblank.com.
+
+## Google Analytics 4 et bannière cookies (publié)
+
+- **Propriété GA4 « Brow & Body »** : identifiant de mesure `G-DNS8L210HV`. Elle est reliée au projet OpenSEO (property 569792673), à la place de guadalupeblank.com.
+
+- **Bannière cookies avant ce changement.** La bannière existait mais était masquée en permanence (`display:none` dans le Designer). Aucune interaction ne l'affichait. Son texte parlait de « publicités ».
+
+- **Fonctionnement maintenant** (code dans les paramètres du site, head et pied de page) :
+  - La bannière s'affiche tant qu'aucun choix n'a été fait. Le choix est gardé 6 mois, ce qui suit la recommandation de la CNIL.
+  - **Google Analytics ne se charge qu'après « Accepter ».** Avec « Refuser », aucun script Google n'est chargé et aucun cookie n'est déposé.
+  - Un lien **« Cookies »** apparaît en bas du pied de page. Il rouvre la bannière. Si la personne refuse après avoir accepté, les cookies `_ga` sont effacés et la mesure s'arrête.
+  - **Style** : bannière fixe en bas à droite, couleur anthracite du menu, deux boutons pilule blancs de même poids (refuser est aussi simple qu'accepter). Sur mobile, elle est plus compacte et l'image est masquée.
+  - **Texte** (sur les 4 pages) : titre « Cookies & statistiques ». Le message dit qu'il s'agit de mesure d'audience (Google Analytics), sans publicité, et qu'on peut changer d'avis à tout moment.
+
+- **Vérifié en ligne :**
+  - 1re visite : la bannière s'affiche et aucune requête Google ne part.
+  - Refuser : la bannière se ferme, aucune requête et aucun cookie, y compris après rechargement.
+  - Lien « Cookies » : la bannière se rouvre.
+  - Accepter : `gtag/js` se charge et `google-analytics.com/g/collect` est envoyé, avec les cookies `_ga`.
+  - Page suivante : la mesure continue sans que la bannière réapparaisse.
+  - Retrait du consentement : les cookies sont effacés.
+  - Aucune erreur JS.
+  - Captures : `bandeau-cookies-mobile.png`, `bandeau-cookies-desktop.png`.
+
+- **Limite.** Les statistiques ne comptent que les visiteurs qui acceptent. C'est normal et c'est obligatoire en France.
