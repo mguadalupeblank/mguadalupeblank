@@ -276,3 +276,22 @@ Vérifié sur le site en ligne après publication.
 **Après validation et mise en production :** supprimer les 3 anciennes copies masquées et l'ancien composant « Navbar2 » inutilisé.
 
 **Mise en production (14/12/2026) :** publié sur browbodylyon.fr après validation. Tests relancés sur le site public, tous OK sur les 4 pages : effet au défilement, ouverture et fermeture du menu, aucune erreur. Ménage fait : les 3 anciennes copies masquées sont supprimées et l'ancien composant « Navbar2 » est retiré. Le retour en arrière décrit plus haut n'est donc plus disponible tel quel.
+
+---
+
+## Points mineurs corrigés et publiés (14/12/2026)
+
+- **Canonical de Rehaussement** (corrigé à la main par la cliente) : vérifié en ligne, il pointe vers `https://www.browbodylyon.fr/rehaussement-de-cils`.
+- **Titre « Choisissez vos Cookies »** (4 pages) : le `<h3>` est remplacé par un texte simple avec la nouvelle classe `Cookie Title`. Le style calculé est identique à l'avant : Poppins, 28 px, graisse 300, interligne 35 px, espacement 0,28 px, blanc, marges 0/15 px. Plus de titre parasite dans le contenu (Sourcils : 0 `<h3>` restant).
+- **404** :
+  - title « Page introuvable | Brow & Body » ;
+  - H1 corrigé en « Page non trouvée. » ;
+  - composant « Navbar Mobile » ajouté dans le `<header>`, menu testé (s'ouvre et se ferme).
+- **401** : title « Page protégée | Brow & Body », H1 traduit en « Page protégée », mise en forme conservée.
+- **Vérifications** : avant/après sur l'adresse de test, puis sur le site public. Capture `404-401-avant-apres.png`. Menu mobile retesté sur les 4 pages principales, aucune erreur.
+
+**Restant (non demandé) :**
+- 404 : le badge « 404 » chevauche le mot « Page » sur mobile. C'était déjà le cas avant.
+- 401 : le formulaire est encore en anglais (« Password », « Enter your password », « Submit »).
+- Les pages template « Instructions » et « StyleGuide » sont protégées (401). Elles peuvent être supprimées à la main.
+- `<h5>` avant le `<h1>` sur l'accueil : à traiter avec le hero.
