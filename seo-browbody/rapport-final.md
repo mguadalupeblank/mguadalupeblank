@@ -295,3 +295,22 @@ Vérifié sur le site en ligne après publication.
 - 401 : le formulaire est encore en anglais (« Password », « Enter your password », « Submit »).
 - Les pages template « Instructions » et « StyleGuide » sont protégées (401). Elles peuvent être supprimées à la main.
 - `<h5>` avant le `<h1>` sur l'accueil : à traiter avec le hero.
+
+---
+
+## Petit titre « Bienvenu(e) » : h5 → paragraphe (publié)
+
+**Problème** : la page d'accueil commençait par un `<h5>` (« Bienvenu(e) à Brow & Body Lyon ») placé avant le `<h1>`, ce qui casse la hiérarchie des titres (lecteurs d'écran, SEO).
+
+**Correction** :
+- Nouveau paragraphe avec les mêmes classes (`Heading H5` + combo `Is Welcome`, line-height 1), même texte ; l'ancien h5 est supprimé.
+- L'animation Webflow « Grow in » était liée à l'ancien élément : elle est reproduite en CSS (opacité 0→1, échelle 0,75→1, 1 s, courbe outQuart, délai 0,25 s). Elle ne démarre qu'une fois les interactions Webflow prêtes (classe `w-mod-ix`), comme le reste du hero.
+- Le code d'en-tête de la page d'accueil a été nettoyé : les balises invalides `<html lang="fr">` et `<meta charset>` placées dans un bloc `<style>` ont été retirées.
+
+**Vérification (staging puis production)** :
+- Police, taille, graisse, interligne (16 px), espacement des lettres, couleur et position sont identiques à avant, sur ordinateur (430,231 / 580×16) comme sur mobile (12,339 / 367×16).
+- La liste des titres commence maintenant par le H1. Il ne reste aucun h5 sur la page.
+- Animation mesurée toutes les 150 ms : la même courbe et le même moment de départ que l'original, à une image près.
+- Aucune erreur JS.
+
+**Plus tard (avec le travail sur le hero)** : on pourra fusionner cette phrase dans le H1 (option B).
