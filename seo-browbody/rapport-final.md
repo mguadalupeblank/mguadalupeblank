@@ -165,3 +165,11 @@ Six interactions IX3 anciennes n'ont aucune action et quatre d'entre elles ont `
 - Si le contenu de la carte 5 grandit beaucoup, augmentez les `margin-bottom` des Slots.
 - Classes désormais inutilisées, supprimables via « Clean up » : `Card  Five`, `Showcase Spacer`.
 - Rien n'a été publié.
+
+---
+
+## Mobile : bande gris foncé en haut de l'écran (iPhone)
+
+- **Cause :** sous 480 px, la barre de menu mobile (`Navbar 2`, pilule foncée) est en `sticky` collée à `top: 0`. Safari sur iOS 26 colore la zone de la barre d'état avec le fond d'un élément fixe ou sticky qui touche le haut de l'écran. D'où la bande gris foncé au lieu du crème.
+- **Correction (classe `Navbar 2`, breakpoint tiny, donc toutes les pages) :** `margin-top: 0.75rem` et `top: 0.75rem`. La pilule flotte à 12 px du bord, ne touche plus le haut, et Safari reprend le fond crème de la page.
+- **À vérifier après publication :** sur iPhone, rechargez la page.
