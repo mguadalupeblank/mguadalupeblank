@@ -502,3 +502,4 @@ Toutes les positions trouvées pointent vers la page d'accueil. Les pages de pre
 ### Constat du 14/12 : « à Lyon 8 » n'est plus dans les H1
 - Pendant la vérification des animations, j'ai constaté que les lignes « à Lyon 8 » (option A) n'étaient plus dans les H1 des 3 pages en ligne. Elles ont été retirées dans le Designer, vraisemblablement par la propriétaire : sa capture du Designer montre « Cils » seul, et les sous-titres ont aussi été retouchés (« Brow lift… », « Méthode Renata França »).
 - Je ne les ai pas remises. La classe « H1 Lieu » reste dans le site, inutilisée. Décision à prendre par la propriétaire.
+- Décision de la propriétaire : supprimer définitivement. Les 3 lignes « à Lyon 8 » et la classe « H1 Lieu » sont supprimées et publiées. « Lyon 8 » reste dans les titres Google des pages.
