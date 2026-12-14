@@ -508,3 +508,4 @@ Toutes les positions trouvées pointent vers la page d'accueil. Les pages de pre
   - Correctif : exception retirée, pour que le H2 se comporte exactement comme le H1. Préfixe `-webkit-` ajouté pour Safari.
   - Vérifié en ligne en émulation iPhone 13, avec et sans « réduire les animations » : écart de 484 à 500 ms, durée du H2 environ 0,92 s, 0 erreur.
   - Safari lui-même n'a pas pu être testé ici (WebKit non installé) : confirmation attendue sur l'iPhone de la propriétaire.
+- Effet confirmé sur l'iPhone de la propriétaire. À sa demande, le délai H1 → H2 passe de 0,5 s à 0,3 s (publié).
