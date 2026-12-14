@@ -436,3 +436,17 @@ Toutes les positions trouvées pointent vers la page d'accueil. Les pages de pre
 
 ### Points à confirmer par la propriétaire
 - Horaires exacts par jour. Infobel affiche des horaires différents de ceux du site.
+
+### Titre Google de la page d'accueil (publié)
+- Avant : « Brow & Body - Spécialiste beauté du regard ». Après : « Brow & Body Lyon 8 – Sourcils, brow lift, cils & drainage lymphatique ».
+- Le titre de partage sur les réseaux sociaux (og:title) suit automatiquement. Vérifié en ligne.
+- Horaires confirmés par la propriétaire : du lundi au samedi, 10 h – 19 h. Le JSON-LD et le site sont justes ; c'est Infobel qui se trompe.
+
+### Grands titres (H1) des pages de prestations : écart par rapport au plan
+- Prévu : remplacer « Sourcils », « Drainage Lymphatique » et « Cils » par des titres longs du type « Épilation et brow lift des sourcils à Lyon 8 ».
+- Constat : ces H1 sont des mots géants (120 px sur ordinateur, 69 px sur mobile), au centre de l'animation des 3 photos. Un titre long casserait la composition.
+- Les titres Google de ces pages contiennent déjà le mot-clé et « Lyon 8 ».
+- Deux options maquettées (`h1-options-desktop.png`, `h1-options-mobile.png`) :
+  - A : « à Lyon 8 » en petit sous le mot géant, dans le H1.
+  - B : H1 inchangé ; « à Lyon 8 » ajouté dans le sous-titre.
+- En attente du choix de la propriétaire.
