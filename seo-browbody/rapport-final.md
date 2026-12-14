@@ -550,3 +550,17 @@ Maintenant (fichiers `jsonld-sourcils.json`, `jsonld-cils.json`, `jsonld-drainag
 Validé en ligne : 1 bloc par page, tous les types et propriétés existent dans le vocabulaire schema.org, et la FAQ est bien présente sur la page Drainage. Le seul `@id` non défini sur la page elle-même est `/#website`, qui est défini sur l'accueil : c'est une pratique normale.
 
 Les pages 404 et 401 n'ont volontairement pas de JSON-LD. Les pages modèles (Instructions, StyleGuide) sont protégées par mot de passe (401) et absentes du sitemap, donc sans risque pour l'indexation.
+
+## Search Console reliée à OpenSEO, état d'indexation (14/12/2026)
+La propriété `https://www.browbodylyon.fr/` est maintenant reliée au projet OpenSEO.
+
+| Page | État Google | Dernier passage |
+|---|---|---|
+| Accueil | Envoyée et indexée | 08/12 |
+| Sourcils | Envoyée et indexée | 02/12 |
+| Drainage | Envoyée et indexée | 30/11 |
+| **Cils** | **Non indexée** : « Autre page avec balise canonique correcte ». Lors du passage du 09/12, la page déclarait `/sourcils` comme page canonique. | 09/12 |
+
+La balise canonique est correcte aujourd'hui (`/rehaussement-de-cils`). La demande de réindexation de cette page est la priorité.
+
+Google Analytics : aucune propriété GA4 Brow & Body n'existe, et le site ne charge aucun code Analytics. La propriété reliée par défaut dans OpenSEO est celle de guadalupeblank.com.
