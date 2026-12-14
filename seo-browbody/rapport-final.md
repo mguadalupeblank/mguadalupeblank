@@ -1,0 +1,61 @@
+# Rapport final : contrôle qualité après refactorisation (prompt 3)
+
+Site Webflow « Brow & Body », 14/12/2026. Modifications faites par un agent Sonnet, puis contrôle indépendant par Opus (relecture de chaque page avec le connecteur Webflow). **Rien n'a été publié.**
+
+## 1. État général
+Refactorisation structurelle terminée sur les 6 pages du périmètre. Une erreur trouvée pendant le contrôle a été corrigée (point 7). Le rendu visuel n'a pas pu être comparé en images (point 9).
+
+## 2. Pages refactorisées
+Accueil, Sourcils, Rehaussement de cils, Drainage lymphatique, 404, Password (401). Les pages du template (StyleGuide, Instructions) n'ont pas été touchées.
+
+## 3. Améliorations structurelles
+- Un seul `<main>` par page. Avant : deux `<main>` imbriqués sur les 4 pages de contenu, aucun sur la 404 et la 401.
+- Un `<header>` sur chaque page, regroupant navigation desktop, navigation mobile et logo mobile. Il est placé hors de `<main>`.
+- La Navbar n'est plus placée après le footer sur Sourcils et Rehaussement.
+- Le `<nav>` superflu (bloc des boutons du menu mobile) est passé en `<div>`.
+- Les deux `<nav>` ont un nom : « Navigation principale », « Navigation mobile ».
+- Plus de section dans une section : About MOB (accueil), Container Middle (Sourcils, Rehaussement, Drainage).
+- 404 : la section 404 n'est plus un `<header>`, c'est une `<section>` dans `<main>`.
+
+Structure obtenue sur les pages de contenu :
+```
+body > div.page-wrapper
+         ├── header.header-wrapper > Navbar (nav) + navbar-2 (nav) + logo mobile
+         ├── main.main-wrapper > sections + bandeau cookies
+         └── footer (composant)
+```
+
+## 4. Composants modifiés
+- Navbar : ajout de l'attribut `aria-label="Navigation principale"` sur son `<nav>`. Rien d'autre.
+- Footer : non modifié (déjà en `<footer>`).
+
+## 5. Wrappers ajoutés ou retirés
+- Ajouté : 1 `<header>` par page (6 au total), classe « Header Wrapper ».
+- Retiré : aucun élément supprimé.
+
+## 6. Classes
+- Une nouvelle classe, `Header Wrapper` (`display: contents`). Elle sert à ne pas casser l'effet sticky du menu mobile : la boîte du header disparaît du rendu, mais la balise reste dans le HTML.
+- Aucune classe existante renommée ni modifiée.
+
+## 7. Régressions trouvées et corrigées
+- Container Middle passé en `<section>` alors qu'il contient déjà la « Section Figures » : cela créait une section dans une section. Cette erreur venait de mon plan initial. Corrigé : `<div>` sur les 3 pages, vérifié par relecture.
+
+## 8. Problèmes fonctionnels restants (non traités, hors périmètre)
+- Le bandeau cookies reste dans `<main>`. Le déplacer changerait sa zone de collage (sticky).
+- `navbar-2` est encore dupliqué à la main sur chaque page au lieu d'être un composant.
+- Accueil : un `<h5>` « Bienvenu(e) à Brow & Body Lyon » est placé avant le `<h1>`.
+- Accueil : le contenu « About » est en double, un bloc pour desktop et un pour mobile.
+- La 404 n'a pas de menu mobile (la Navbar y est masquée en mobile portrait).
+- Les pages StyleGuide et Instructions du template sont publiées avec des titres « AnnaLiving ».
+- Le wrapper de la navbar Webflow ajoute sans doute un `role="banner"` dans le `<header>` (à vérifier dans le code publié).
+
+## 9. Ce qui n'a pas pu être vérifié
+- **Rendu visuel** : pas de capture (Designer fermé), donc aucune comparaison pixel par pixel. Le raisonnement : aucun style ne cible les balises et aucune valeur CSS n'a changé ; seuls les éléments déplacés dans le header peuvent bouger.
+- Interactions, animations, menu mobile, survols et formulaire : non testés en conditions réelles.
+
+## 10. Contrôles manuels avant publication
+1. Ouvrir chaque page dans l'aperçu Webflow sur desktop, tablette, mobile paysage et mobile portrait.
+2. **Mobile portrait** : le menu mobile (navbar-2) reste collé en haut pendant le défilement ; le logo mobile garde le même espacement sous le menu.
+3. Ouvrir et fermer les deux menus (desktop/tablette et mobile), et tester tous les liens.
+4. Vérifier que le bandeau cookies s'affiche comme avant.
+5. Après publication, vérifier le code source : un seul `<main>`, un `<header>`, un `<footer>`.
