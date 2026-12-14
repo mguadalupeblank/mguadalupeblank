@@ -131,3 +131,37 @@ Six interactions IX3 anciennes n'ont aucune action et quatre d'entre elles ont `
   - à 2 s : positions exactes de repos (238 / 584 / 41 px), inclinaisons -4° / -4° / 4° ;
   - à 20 px de scroll : les images ont déjà monté de 7 à 19 px ;
   - scroll pendant l'entrée : état final identique, aucun conflit.
+
+---
+
+## Cartes empilées — la carte 5 pousse tout le bloc (demande client)
+
+**Demande :** quand la carte 5 monte, elle doit ramasser les 4 cartes déjà rangées et pousser le bloc entier vers le haut, d'un seul coup, sans qu'aucune carte ne parte avant les autres.
+
+**Cause :** chaque carte était sticky avec sa propre hauteur et sa propre marge. Une carte sticky se libère quand le bas de la grille atteint la fin de sa propre boîte de marge. Comme les cartes n'ont pas la même hauteur, elles se libéraient à des moments différents.
+
+**Solution éprouvée : des supports sticky de hauteur 0.**
+- Chaque carte est placée dans un support (`Showcase Slot` + `Slot One…Five`) en `position: sticky` avec `height: 0`.
+- La carte déborde de son support : sa hauteur n'entre plus dans le calcul du sticky.
+- Le moment de libération ne dépend plus que de `top` + `margin-bottom` du support. Ces valeurs sont réglées pour que les 4 supports se libèrent exactement quand la carte 5 atteint sa place.
+- Formule : `margin-bottom_i = S + (top_5 − top_i)`, avec S = hauteur réservée à la carte 5.
+- Le support 5 est en `position: relative` (non sticky) : c'est lui qui monte et entraîne le bloc.
+- L'ancien `Showcase Spacer` est supprimé : les marges des supports le remplacent.
+
+| Breakpoint | top 1→4 | margin-bottom Slot 1→5 |
+|---|---|---|
+| base (992+) | 5 / 5.5 / 6 / 6.5rem | 46 / 45.5 / 45 / 44.5 / 44rem |
+| xl (1440+) | idem | 56 / 55.5 / 55 / 54.5 / 54rem |
+| small (≤767) | 8.5 / 9 / 9.5 / 10rem | 60 / 59.5 / 59 / 58.5 / 58rem |
+| tiny (≤479) | .5 / 1 / 1.5 / 2rem | 74 / 73.5 / 73 / 72.5 / 72rem |
+
+**Vérification (simulation Playwright sur le site en ligne, 1920 / 1440 / 991 / 767 / 390 / 320 px) :**
+- Au dernier pas empilé, la carte 5 est exactement à sa place : 112 px (desktop), 168 px (small), 40 px (tiny).
+- Après libération, les 5 cartes se déplacent avec des écarts identiques à chaque pas (−4, −8, −12 px…). Le bloc monte donc d'un seul tenant.
+- La hauteur des cartes est inchangée et la carte 5 ne chevauche plus la section suivante.
+- Structure Webflow vérifiée : 5 supports contenant chacun sa carte, sans espaceur.
+
+**À savoir :**
+- Si le contenu de la carte 5 grandit beaucoup, augmentez les `margin-bottom` des Slots.
+- Classes désormais inutilisées, supprimables via « Clean up » : `Card  Five`, `Showcase Spacer`.
+- Rien n'a été publié.
