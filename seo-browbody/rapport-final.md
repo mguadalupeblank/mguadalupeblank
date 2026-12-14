@@ -173,3 +173,57 @@ Six interactions IX3 anciennes n'ont aucune action et quatre d'entre elles ont `
 - **Cause :** sous 480 px, la barre de menu mobile (`Navbar 2`, pilule foncée) est en `sticky` collée à `top: 0`. Safari sur iOS 26 colore la zone de la barre d'état avec le fond d'un élément fixe ou sticky qui touche le haut de l'écran. D'où la bande gris foncé au lieu du crème.
 - **Correction (classe `Navbar 2`, breakpoint tiny, donc toutes les pages) :** `margin-top: 0.75rem` et `top: 0.75rem`. La pilule flotte à 12 px du bord, ne touche plus le haut, et Safari reprend le fond crème de la page.
 - **À vérifier après publication :** sur iPhone, rechargez la page.
+
+---
+
+## Audit SEO des points restants (partie 8), vérifié sur le site en ligne
+
+Contrôle du code publié des 4 pages indexées (sitemap : accueil, sourcils, drainage-lymphatique, rehaussement-de-cils), de la 404 et de la 401. Classement par impact SEO.
+
+### Critique
+1. **Rehaussement de cils : le canonical pointe vers `/sourcils`.**
+   - Effet : Google considère la page comme un doublon de Sourcils et risque de ne pas l'indexer.
+   - Solution : Page settings, puis effacer ou corriger le champ Canonical URL (`https://www.browbodylyon.fr/rehaussement-de-cils`). Vérifier aussi le code personnalisé du `<head>`, la page ayant été dupliquée depuis Sourcils.
+2. **Rehaussement de cils : la meta description est celle de Sourcils** (brow lift, coloration de sourcils).
+   - Solution : la réécrire, par exemple : « Rehaussement de cils à Lyon 8ᵉ chez Brow & Body : cils recourbés dès la racine et teintés pour un regard ouvert pendant 6 à 8 semaines, sans mascara. » La durée est à adapter.
+
+### Important
+3. **Données structurées : le prestataire pointe vers un autre domaine.** `provider.url = https://browandbody.fr/` sur Sourcils, Drainage et Rehaussement.
+   - Solution : remplacer par `https://www.browbodylyon.fr/`.
+4. **Accueil : deux blocs `BeautySalon` concurrents.**
+   - Le premier a `url: "/"`, une URL relative non valide.
+   - Le second pointe vers `logo.png`, qui renvoie une erreur 404.
+   - Solution : fusionner en un seul bloc avec l'URL absolue, l'adresse, les horaires, le téléphone, `sameAs` et l'image (une image du CDN Webflow qui existe), puis tester avec l'outil Rich Results de Google.
+5. **Titles trop courts** : « Sourcils », « Drainage Lymphatique », « Rehaussement de cils ». Il n'y a ni ville ni marque, alors que c'est le premier signal pour le SEO local. Propositions :
+   - « Épilation & brow lift des sourcils à Lyon 8 | Brow & Body »
+   - « Drainage lymphatique Renata França à Lyon 8 | Brow & Body »
+   - « Rehaussement de cils à Lyon 8 | Brow & Body »
+   - Les Open Graph titles reprennent ces titles, donc ils sont à corriger aussi.
+6. **H1 de la page Rehaussement : « Cils » seul.**
+   - Solution : « Rehaussement de cils », par exemple « Cils » sur la 1re ligne et « Rehaussement » en italique, pour garder le style.
+7. **Accueil : `<h5>` « Bienvenu(e) à Brow & Body Lyon » placé avant le `<h1>`.** La hiérarchie des titres est cassée.
+   - Solution : passer la balise en `<p>` en gardant la classe, donc sans changement visuel.
+   - Corriger aussi la faute : « Bienvenue ».
+8. **Accueil : 10 images sans texte alternatif**, sur les photos de l'espace et les visuels mobiles des prestations.
+   - Solution : alt descriptif sur les photos utiles, par exemple « Espace soin Brow & Body à Lyon 8 ».
+   - Mettre « décorative » sur les images purement visuelles.
+
+### Mineur
+9. **Accueil : contenu en double desktop/mobile** (blocs `*-mob` masqués selon l'écran). Google lit les deux versions. La duplication n'est pas pénalisée, mais elle dilue les textes et alourdit la page. Le menu mobile `navbar-2` est aussi recopié à la main sur chaque page.
+   - Solution : à terme, un seul bloc responsive par section, et `navbar-2` transformé en composant.
+10. **Bandeau cookies dans `<main>`, avec un `<h3>` « Choisissez vos Cookies » sur chaque page.** Un titre parasite s'ajoute dans le contenu principal.
+    - Solution : passer ce `<h3>` en `<p>` ou en `<div>` avec la même classe.
+11. **Deux `role="banner"` dans le `<header>`**, ajoutés automatiquement par les Navbar Webflow. C'est un sujet d'accessibilité, pas de SEO.
+    - Solution : sur chaque Navbar, attribut personnalisé `role` = `none`.
+12. **Pages 404 et 401 avec un title « AnnaLiving - Webflow HTML website template ».** Elles ne sont pas indexées (le statut 404/401 est correct), mais l'onglet affiche le nom du template.
+    - Solution : « Page introuvable | Brow & Body » et « Page protégée | Brow & Body ».
+    - Corriger aussi « Page non trouvé » en « Page non trouvée ».
+13. **404 sans menu mobile.** C'est de l'UX, pas du SEO.
+    - Solution : afficher la navbar mobile sur la 404.
+
+### Déjà correct
+- Un seul `<main>`, `<header>` et `<footer>` par page.
+- `lang="fr-FR"`.
+- robots.txt ouvert et sitemap valide.
+- Canonicals corrects sur l'accueil, Sourcils et Drainage.
+- Meta descriptions uniques sur l'accueil, Sourcils et Drainage.
