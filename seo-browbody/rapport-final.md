@@ -449,4 +449,10 @@ Toutes les positions trouvées pointent vers la page d'accueil. Les pages de pre
 - Deux options maquettées (`h1-options-desktop.png`, `h1-options-mobile.png`) :
   - A : « à Lyon 8 » en petit sous le mot géant, dans le H1.
   - B : H1 inchangé ; « à Lyon 8 » ajouté dans le sous-titre.
-- En attente du choix de la propriétaire.
+- Choix de la propriétaire : option A (publiée).
+  - Une nouvelle classe « H1 Lieu » : Poppins 300, 30 px, affichée en bloc sous le mot géant.
+  - Le texte « à Lyon 8 » est ajouté dans le H1 des 3 pages.
+  - Une espace invisible sépare les mots : Google lit « Sourcils à Lyon 8 », « Drainage Lymphatique à Lyon 8 » et « Cils à Lyon 8 ».
+- Vérifié en ligne :
+  - 1440, 820 et 390 px : 1 seul H1 par page, ligne en 30 px sous le mot, 0 erreur JS.
+  - Captures : `h1-lyon8-desktop.png` et `h1-lyon8-mobile.png`.
