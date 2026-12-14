@@ -346,3 +346,21 @@ Vérifié sur le site en ligne après publication.
 - Tablette (1024 et 820 px) : photos visibles et animées.
 - Mobile (390 px) : photos masquées, la pile se forme puis la carte 5 recouvre les autres.
 - Aucune erreur JS.
+
+---
+
+## Bloc crème foncé sous la barre de Safari (iPhone, iOS 26+) — publié, à confirmer sur l'iPhone
+
+**Cause** : depuis iOS 26, Safari colore sa barre du bas avec la couleur d'un élément fixe ou « sticky » qui touche le bord bas de l'écran. Sur l'accueil, c'est la carte 1 (sticky), qui commence juste derrière la barre. La couleur relevée sur la capture (250,227,195) correspond au fond de ses diapositives (#FFE2BF, « highlight-medium »).
+
+**Correction (code de pied de page du site, iPhone et iPad seulement via `@supports (-webkit-touch-callout:none)`)** :
+- Fond `html` crème (#FDF4E4) : Safari ne le prend plus comme transparent.
+- Bande fixe `.bb-safari-edge` de 12 px, collée au bord bas (bottom −8 px, seuls 4 px dépassent, cachés sous la barre). Fond crème #FDF4E4, z-index au-dessus de tout. Safari prend sa couleur au lieu de celle des cartes.
+- Sources de la méthode : domfly.com/blog/ios-safari-toolbar-color, 1ar.io/updates/safari-26-liquid-glass-web/, gist kentbrew 74bd4319034aa4c025039f48488a7a89.
+
+**Vérification** :
+- Faite :
+  - En ligne, la bande est en place sur toute la largeur et collée au bord bas (contrôle géométrique avec un iPhone émulé).
+  - Elle est masquée sur ordinateur et sur Android.
+  - Aucune erreur JS.
+- Reste à faire sur un vrai iPhone : l'émulateur ne reproduit pas la teinte de Safari.
