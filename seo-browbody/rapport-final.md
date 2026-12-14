@@ -386,3 +386,50 @@ Vérifié sur le site en ligne après publication.
 - Sur mobile, les photos restent masquées.
 - Aucune erreur JS.
 - Captures : `hero-pages-prestations.png`.
+
+## Mots-clés Google et JSON-LD de la page d'accueil (publié)
+
+### Positions actuelles (OpenSEO, Google France, décembre 2026)
+Toutes les positions trouvées pointent vers la page d'accueil. Les pages de prestations ne sortent presque jamais (seule exception : « renata franca lyon », position 41, page Drainage).
+
+| Mot-clé | Position | Recherches/mois à Lyon |
+|---|---|---|
+| épilation lyon 8 | 5 (carte Google) · 17 (liens) | 70 |
+| sourcils lyon | 6 | 170 |
+| épilation sourcils near me | 8 | — |
+| brow lift lyon / browlift lyon | 16–17 | 170 |
+| restructuration sourcils lyon | 17 | 40 |
+| épilation sourcils lyon | 20–22 | 210 |
+| rehaussement de cils lyon | 37 | 210 |
+| renata franca lyon | 41 | 30 |
+| drainage lymphatique lyon | absent | 880 |
+| institut de beauté lyon 8 | absent | 50 |
+| esthéticienne lyon 8 | absent | 90 |
+
+### Mots-clés à viser (par priorité)
+1. drainage lymphatique lyon (880/mois, absent) → page Drainage.
+2. rehaussement de cils lyon (210, position 37) → page Rehaussement.
+3. épilation sourcils lyon (210, positions 20–22) et brow lift lyon (170, position 16) → page Sourcils.
+4. Requêtes de quartier : institut de beauté / esthéticienne lyon 8, épilation lyon 8, Monplaisir → page d'accueil et fiche Google.
+
+### JSON-LD de la page d'accueil, nouvelle version (fichier `jsonld-home.json`)
+- Un seul graphe avec trois entités liées : salon (BeautySalon), site (WebSite) et page (WebPage).
+- Retirés : les 7 avis et la note 5,0 (7 avis). Google n'affiche pas d'étoiles pour les avis qu'une entreprise publie sur son propre site, et recopier des avis Planity enfreint ses règles. Le nombre de 7 contredisait aussi les 230 avis Planity.
+- Coordonnées GPS : celles du repère Google Maps (45.7439185, 4.8652251). L'ancien point était à environ 500 m. Les balises geo du site sont alignées dessus.
+- Horaires : du lundi au samedi, 10 h – 19 h, comme le texte du site. L'ancienne version indiquait 18 h.
+- Ajouts :
+  - autres noms : Brow & Body Lyon, Brow and Body Lyon…
+  - fondatrice : Élise
+  - lien Google Maps (cid)
+  - zone desservie : Monplaisir, Lyon 8e
+  - catalogue des 4 prestations, avec un lien vers chaque page et le prix « à partir de »
+  - bouton de réservation vers Planity
+  - Planity et Google Maps dans sameAs
+- Vérifications :
+  - JSON valide ; aucune référence @id orpheline.
+  - Tous les types et propriétés existent dans le vocabulaire schema.org. Une propriété hors vocabulaire (inLanguage sur EntryPoint) a été retirée.
+  - En ligne sur browbodylyon.fr : 1 bloc, 3 entités, aucun avis.
+
+### Points à confirmer par la propriétaire
+- Adresse : « 40 » ou « 40 bis » rue Villon. Le site, la fiche Google, Planity et Infobel doivent tous dire la même chose.
+- Horaires exacts par jour. Infobel affiche des horaires différents de ceux du site.

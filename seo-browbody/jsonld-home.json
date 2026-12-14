@@ -1,0 +1,156 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BeautySalon",
+      "@id": "https://www.browbodylyon.fr/#salon",
+      "name": "Brow & Body",
+      "alternateName": ["Brow & Body Lyon", "Brow and Body Lyon", "Brow Body Lyon"],
+      "description": "Institut de beauté spécialisé dans le regard et le corps à Lyon 8 (Monplaisir) : épilation et restructuration des sourcils, brow lift, coloration, rehaussement et teinture de cils, épilation visage et corps, drainage lymphatique méthode Renata França. Uniquement sur rendez-vous.",
+      "url": "https://www.browbodylyon.fr/",
+      "telephone": "+33647622363",
+      "priceRange": "€€",
+      "currenciesAccepted": "EUR",
+      "image": [
+        "https://cdn.prod.website-files.com/66b4cdc69b47e6ed428727b0/6878ff38cd584ffc7f0cbf07_brow%20%26%20body%20espace%20spe%CC%81cialise%CC%81%20dans%20le%20regard.jpg14%201.avif",
+        "https://cdn.prod.website-files.com/66b4cdc69b47e6ed428727b0/66b4cdc69b47e6ed42872806_brow%20%26%20body%20espace%20spe%CC%81cialise%CC%81%20dans%20le%20regard.jpg4.webp",
+        "https://cdn.prod.website-files.com/66b4cdc69b47e6ed428727b0/66b4cdc69b47e6ed42872824_brow%20%26%20body%20espace%20spe%CC%81cialise%CC%81%20dans%20le%20regard.jpg11.avif"
+      ],
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://cdn.prod.website-files.com/66b4cdc69b47e6ed428727b0/66b4cdc69b47e6ed4287281f_brow%26body_logo%20cercle%20AVEC%20fond.svg"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "40 bis Rue Villon",
+        "addressLocality": "Lyon",
+        "postalCode": "69008",
+        "addressRegion": "Auvergne-Rhône-Alpes",
+        "addressCountry": "FR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 45.7439185,
+        "longitude": 4.8652251
+      },
+      "hasMap": "https://maps.google.com/?cid=13306597267680002884",
+      "areaServed": [
+        {"@type": "Place", "name": "Monplaisir, Lyon 8e"},
+        {"@type": "City", "name": "Lyon"}
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "10:00",
+          "closes": "19:00"
+        }
+      ],
+      "founder": {
+        "@type": "Person",
+        "@id": "https://www.browbodylyon.fr/#elise",
+        "name": "Élise",
+        "jobTitle": "Esthéticienne, spécialiste du regard et du drainage lymphatique"
+      },
+      "knowsAbout": [
+        "Épilation des sourcils",
+        "Restructuration des sourcils",
+        "Brow lift",
+        "Coloration des sourcils",
+        "Rehaussement de cils",
+        "Teinture des cils",
+        "Épilation à la cire",
+        "Drainage lymphatique",
+        "Méthode Renata França",
+        "Miracle Face"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Prestations Brow & Body",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "url": "https://www.browbodylyon.fr/sourcils",
+            "priceCurrency": "EUR",
+            "priceSpecification": {"@type": "PriceSpecification", "minPrice": 15, "priceCurrency": "EUR"},
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Sourcils : épilation, restructuration, brow lift et coloration",
+              "serviceType": "Épilation et brow lift des sourcils",
+              "url": "https://www.browbodylyon.fr/sourcils",
+              "provider": {"@id": "https://www.browbodylyon.fr/#salon"}
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.browbodylyon.fr/rehaussement-de-cils",
+            "priceCurrency": "EUR",
+            "priceSpecification": {"@type": "PriceSpecification", "minPrice": 50, "priceCurrency": "EUR"},
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Rehaussement de cils et teinture",
+              "serviceType": "Rehaussement de cils",
+              "url": "https://www.browbodylyon.fr/rehaussement-de-cils",
+              "provider": {"@id": "https://www.browbodylyon.fr/#salon"}
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.browbodylyon.fr/drainage-lymphatique",
+            "priceCurrency": "EUR",
+            "priceSpecification": {"@type": "PriceSpecification", "minPrice": 150, "priceCurrency": "EUR"},
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Drainage lymphatique méthode Renata França (corps, jambes, Miracle Face)",
+              "serviceType": "Drainage lymphatique",
+              "url": "https://www.browbodylyon.fr/drainage-lymphatique",
+              "provider": {"@id": "https://www.browbodylyon.fr/#salon"}
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Épilation visage et corps à la cire",
+              "serviceType": "Épilation",
+              "provider": {"@id": "https://www.browbodylyon.fr/#salon"}
+            }
+          }
+        ]
+      },
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "name": "Prendre rendez-vous sur Planity",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://www.planity.com/brow-body-69008-lyon",
+          "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]
+        }
+      },
+      "sameAs": [
+        "https://www.instagram.com/browbodylyon",
+        "https://www.planity.com/brow-body-69008-lyon",
+        "https://maps.google.com/?cid=13306597267680002884"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.browbodylyon.fr/#website",
+      "url": "https://www.browbodylyon.fr/",
+      "name": "Brow & Body",
+      "alternateName": ["Brow & Body Lyon", "Brow and Body"],
+      "inLanguage": "fr-FR",
+      "publisher": {"@id": "https://www.browbodylyon.fr/#salon"}
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.browbodylyon.fr/#webpage",
+      "url": "https://www.browbodylyon.fr/",
+      "name": "Brow & Body Lyon 8 : sourcils, brow lift, rehaussement de cils et drainage lymphatique",
+      "inLanguage": "fr-FR",
+      "isPartOf": {"@id": "https://www.browbodylyon.fr/#website"},
+      "about": {"@id": "https://www.browbodylyon.fr/#salon"},
+      "primaryImageOfPage": "https://cdn.prod.website-files.com/66b4cdc69b47e6ed428727b0/6878ff38cd584ffc7f0cbf07_brow%20%26%20body%20espace%20spe%CC%81cialise%CC%81%20dans%20le%20regard.jpg14%201.avif"
+    }
+  ]
+}
