@@ -65,3 +65,8 @@ body > div.page-wrapper
 - Les 3 photos du hero passent de « lazy » à « eager » : elles sont visibles dès l'ouverture et étaient chargées en retard.
 - `will-change: transform` ajouté sur `.hero-image-col`, pour que le navigateur prépare le déplacement des colonnes.
 - Non modifiable depuis le connecteur : l'animation au défilement du hero (ancienne animation Webflow liée à « Hero IX Trigger »). Pour la rendre plus douce, il faut ouvrir le Designer.
+
+## Correction des cartes empilées (Section Showcase, accueil)
+- Cause : les cartes 1 à 4 sont en `position: sticky` (top 5 / 5.5 / 6 / 6.5rem). La carte 5 (« Découvrez toutes les prestations sur Planity ») était en `position: relative`. Elle passait donc par-dessus la carte 4 puis repartait vers le haut, et la carte 4, toujours collée, réapparaissait derrière elle.
+- Correction : la carte 5 est maintenant collante comme les autres (top 7rem, dans la suite 5 / 5.5 / 6 / 6.5).
+- Le nom de l'ancienne classe « Card  Five » contient un double espace qui la rend impossible à modifier par l'API. Elle a été remplacée sur l'élément par « Card Five Sticky », qui reprend toutes les valeurs (couleur, marges, z-index, réglages tablette, mobile, xl et xxl) sauf la position. L'ancienne classe n'est plus utilisée et peut être supprimée dans le Designer.
