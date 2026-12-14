@@ -509,3 +509,44 @@ Toutes les positions trouvées pointent vers la page d'accueil. Les pages de pre
   - Vérifié en ligne en émulation iPhone 13, avec et sans « réduire les animations » : écart de 484 à 500 ms, durée du H2 environ 0,92 s, 0 erreur.
   - Safari lui-même n'a pas pu être testé ici (WebKit non installé) : confirmation attendue sur l'iPhone de la propriétaire.
 - Effet confirmé sur l'iPhone de la propriétaire. À sa demande, le délai H1 → H2 passe de 0,5 s à 0,3 s (publié).
+
+## Code personnalisé et JSON-LD des autres pages (publié)
+
+### Code `<head>` : doublons regroupés dans le code du site
+Avant, les pages Accueil, Sourcils, Drainage et Cils avaient chacune une copie de deux éléments :
+- le style qui supprime le flash gris quand on touche un lien sur mobile (tap-highlight) ;
+- le script du bouton « retour en haut » du pied de page.
+
+Les pages 404 et 401 n'avaient ni l'un ni l'autre. Leur bouton sautait donc d'un coup en haut, sans défilement fluide.
+
+Ce qui a été fait :
+- **Code du site, head :** le tap-highlight, une seule fois. Il porte aussi les keyframes `bb-title-in`, partagées par trois animations : les is-H2, le « Bienvenu(e) » et le H1 Cils.
+- **Code du site, pied de page :** un seul script « retour en haut ». C'est un écouteur unique sur le document, qui ne dépend pas de l'ordre de chargement.
+- **Accueil :** il ne reste que l'animation « Bienvenu(e) ». Elle réutilise `bb-title-in`, avec les préfixes -webkit-.
+- **Cils :** il ne reste que l'animation du H1.
+- **Sourcils et Drainage :** le code `<head>` est maintenant vide.
+
+Vérifié en ligne sur `/`, `/sourcils`, `/drainage-lymphatique`, `/rehaussement-de-cils`, `/404` et `/401` :
+- le tap-highlight est actif partout ;
+- le bouton remonte de façon fluide jusqu'en haut, sans ajouter de « # » dans l'URL ;
+- les animations « Bienvenu(e) » et H1 Cils fonctionnent ;
+- il n'y a aucune erreur JS.
+
+### JSON-LD des pages services
+Avant, chaque page avait un bloc `Service` isolé :
+- l'adresse était écrite « 40 BIS » ;
+- la page Sourcils était décrite comme de l'épilation seulement ;
+- la page n'avait aucun lien avec la fiche du salon de l'accueil.
+
+Maintenant (fichiers `jsonld-sourcils.json`, `jsonld-cils.json`, `jsonld-drainage.json`), chaque page contient un graphe :
+- **BeautySalon** : même `@id` que sur l'accueil (`/#salon`), avec l'adresse, les horaires, le téléphone et la géolocalisation. Google relie ainsi chaque page au même établissement.
+- **Service** : nom et description fidèles au contenu de la page, zone Monplaisir / Lyon, offre « à partir de » (15 €, 50 € et 150 € comme avant) avec un lien de réservation Planity. Il contient aussi le catalogue des sous-prestations :
+  - Sourcils : brow lift, épilation, coloration ;
+  - Cils : rehaussement, teinture ;
+  - Drainage : corps 50 min, jambes 30 min, Miracle Face 30 min.
+- **WebPage** et **BreadcrumbList** : fil d'Ariane Accueil › page.
+- **Drainage uniquement : FAQPage** reprenant mot pour mot les 5 questions-réponses visibles sur la page. Google n'affiche plus d'extraits FAQ enrichis pour les salons, mais ce balisage aide les réponses générées par IA.
+
+Validé en ligne : 1 bloc par page, tous les types et propriétés existent dans le vocabulaire schema.org, et la FAQ est bien présente sur la page Drainage. Le seul `@id` non défini sur la page elle-même est `/#website`, qui est défini sur l'accueil : c'est une pratique normale.
+
+Les pages 404 et 401 n'ont volontairement pas de JSON-LD. Les pages modèles (Instructions, StyleGuide) sont protégées par mot de passe (401) et absentes du sitemap, donc sans risque pour l'indexation.
