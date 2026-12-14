@@ -503,3 +503,8 @@ Toutes les positions trouvées pointent vers la page d'accueil. Les pages de pre
 - Pendant la vérification des animations, j'ai constaté que les lignes « à Lyon 8 » (option A) n'étaient plus dans les H1 des 3 pages en ligne. Elles ont été retirées dans le Designer, vraisemblablement par la propriétaire : sa capture du Designer montre « Cils » seul, et les sous-titres ont aussi été retouchés (« Brow lift… », « Méthode Renata França »).
 - Je ne les ai pas remises. La classe « H1 Lieu » reste dans le site, inutilisée. Décision à prendre par la propriétaire.
 - Décision de la propriétaire : supprimer définitivement. Les 3 lignes « à Lyon 8 » et la classe « H1 Lieu » sont supprimées et publiées. « Lyon 8 » reste dans les titres Google des pages.
+- Retour de la propriétaire : effet non visible sur son iPhone.
+  - Cause la plus probable : le réglage iOS « Réduire les animations », qui active `prefers-reduced-motion`. Ma règle d'accessibilité coupait alors l'animation du H2, alors que l'interaction Webflow du H1 ignore ce réglage.
+  - Correctif : exception retirée, pour que le H2 se comporte exactement comme le H1. Préfixe `-webkit-` ajouté pour Safari.
+  - Vérifié en ligne en émulation iPhone 13, avec et sans « réduire les animations » : écart de 484 à 500 ms, durée du H2 environ 0,92 s, 0 erreur.
+  - Safari lui-même n'a pas pu être testé ici (WebKit non installé) : confirmation attendue sur l'iPhone de la propriétaire.
