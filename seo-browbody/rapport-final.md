@@ -495,6 +495,6 @@ Toutes les positions trouvées pointent vers la page d'accueil. Les pages de pre
   - Pourquoi un script : avec un délai fixe, l'écart réel n'était que de 0,35 à 0,48 s, car l'interaction Webflow démarre à un moment variable.
 - Écart découvert : sur la page Rehaussement de cils, le H1 « Cils » n'était pas animé (l'interaction Webflow n'est pas appliquée à cette page). Ajout de la même animation en CSS dans le code d'en-tête de la page (délai 0,25 s).
 - Vérifié en ligne, à 1440 et 390 px, sur les 3 pages :
-  - écart H1 → H2 entre 491 et 517 ms ;
+  - écart H1 → H2 entre 480 et 517 ms ;
   - durée du H2 environ 1 s ;
   - 0 erreur JS.
